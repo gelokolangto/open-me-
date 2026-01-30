@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .background-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float-up 4s ease-in infinite;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 20;
+            max-width: 90%;
+            min-width: 320px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        p {
+            color: #555;
+            font-size: 1.3rem;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+
+
+        .btn-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 35px;
+            position: relative;
+            height: 80px;
+        }
+
+        #yesBtn, #noBtn {
+            position: absolute;
+            transition: left 0.18s ease, top 0.18s ease, transform 0.12s ease;
+            z-index: 2;
+        }
+
+        .float-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            animation: floating 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .float-btn:hover:not(#noBtn) {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(255, 77, 109, 0.6);
+        }
+
+        #noBtn {
+            background-color: #ff8fa3;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .gif-img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 3D Flower Background */
+        .flower-scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 900px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .flower {
+            width: 420px;
+            height: 420px;
+            transform-style: preserve-3d;
+            transform: rotateX(18deg) rotateZ(0deg);
+            animation: slowRotate 18s linear infinite;
+        }
+
+        .petal {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 160px;
+            height: 260px;
+            margin-left: -80px;
+            margin-top: -200px;
+            background: radial-gradient(circle at 30% 30%, #ffd1dc, #ff4d6d 60%);
+            border-radius: 60% 60% 50% 50% / 70% 70% 30% 30%;
+            transform-origin: 50% 70% 0px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .flower-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 35% 30%, #fff39a, #ffb347 60%);
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+            transform-origin: center center 0;
+        }
+
+        @keyframes slowRotate {
+            to { transform: rotateX(18deg) rotateZ(360deg); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 19;
+            pointer-events: none;
+        }
+
+        .confetti-piece-0 { background: #ff4d6d; }
+        .confetti-piece-1 { background: #ff8fa3; }
+        .confetti-piece-2 { background: #ffd1dc; }
+        .confetti-piece-3 { background: #ffb347; }
+        .confetti-piece-4 { background: #667eea; }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Floating particles on success */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            animation: bounceFloat 1.5s ease-out;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        @keyframes bounceFloat {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -100%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -200%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auto-play Background Music -->
+    <audio id="bgMusic" autoplay loop play>
+        <source src="file:///C:/Users/gels/Downloads/Kehlani%20-%20Folded%20(Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background-hearts" id="bgHearts"></div>
+
+    <div class="card" id="mainCard">
+        <h1>Hello Bebi 💕</h1>
+        <p>Will you be my Valentine?</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" class="float-btn" onclick="showSuccess()">YES</button>
+            <button id="noBtn" class="float-btn" onclick="growButton()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        let currentScale = 1;
+
+        // Background floating hearts
+        function createBackgroundHearts() {
+            const container = document.getElementById('bgHearts');
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 50 + 50 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                container.appendChild(heart);
+            }
+        }
+
+        // Confetti explosion
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti confetti-piece-' + (i % 5);
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                const delay = Math.random() * 0.3;
+                const duration = 2 + Math.random() * 1;
+                confetti.style.animation = `confettiFall ${duration}s linear ${delay}s forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), (duration + delay) * 1000);
+            }
+        }
+
+        // Success message burst
+        function createSuccessMessage() {
+            const msg = document.createElement('div');
+            msg.className = 'success-message';
+            msg.innerHTML = '💕';
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 1500);
+        }
+
+        // Enhanced NO button behavior
+        function growButton() {
+            const noBtn = document.getElementById('noBtn');
+            currentScale += 0.5;
+            noBtn.style.transform = `scale(${currentScale})`;
+            
+            const phrases = ['why', 'please', 'no', 'uhhhh', 'really?', 'come on'];
+            noBtn.innerHTML = phrases[Math.floor(Math.random() * phrases.length)].toUpperCase();
+        }
+
+        // Enhanced YES success state
+        function showSuccess() {
+            const card = document.getElementById('mainCard');
+            card.style.zIndex = 30;
+            
+            // Update card content
+            card.innerHTML = `
+                <h1>I love you! 💕</h1>
+                <img class="gif-img" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjd1eW93dzdtcnVuOGl6YmNycm5sd2lrZHM0dG4xbGVwZXgzdXlteSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cat">
+                <p>mwa mwaaa i love youu bebi! 🎉</p>
+            `;
+
+            // Create confetti explosion
+            createConfetti();
+            createSuccessMessage();
+
+            // Insert 3D flower scene
+            if (!document.querySelector('.flower-scene')) {
+                const scene = document.createElement('div');
+                scene.className = 'flower-scene';
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                
+                const petalCount = 12;
+                for (let i = 0; i < petalCount; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'petal';
+                    const angle = (360 / petalCount) * i;
+                    p.style.transform = `rotateZ(${angle}deg) translateZ(80px) rotateX(12deg)`;
+                    p.style.opacity = 0.95 - (Math.abs(i - petalCount/2) / petalCount) * 0.15;
+                    flower.appendChild(p);
+                }
+                
+                const center = document.createElement('div');
+                center.className = 'flower-center';
+                flower.appendChild(center);
+                scene.appendChild(flower);
+                document.body.appendChild(scene);
+                
+                requestAnimationFrame(() => { scene.style.opacity = '1'; });
+            }
+
+            // Change body background to gradient
+            document.body.style.background = 'linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%)';
+        }
+
+        // Evasive NO button logic
+        (function() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.btn-container');
+            const threshold = 120;
+
+            function init() {
+                container.style.position = 'relative';
+                const rect = container.getBoundingClientRect();
+                const btnWidth = 120;
+                const yesLeft = Math.max(0, Math.floor(rect.width * 0.25 - btnWidth / 2));
+                const noLeft = Math.max(0, Math.floor(rect.width * 0.75 - btnWidth / 2));
+                const top = '10px';
+                
+                const yesBtn = document.getElementById('yesBtn');
+                if (yesBtn) {
+                    yesBtn.style.position = 'absolute';
+                    yesBtn.style.left = yesLeft + 'px';
+                    yesBtn.style.top = top;
+                }
+                noBtn.style.left = noLeft + 'px';
+                noBtn.style.top = top;
+            }
+
+            function moveAway(clientX, clientY) {
+                const rect = noBtn.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                const dx = clientX - (rect.left + rect.width/2);
+                const dy = clientY - (rect.top + rect.height/2);
+                const dist = Math.hypot(dx, dy);
+                
+                if (dist < threshold) {
+                    const btnWidth = rect.width;
+                    const maxLeft = Math.max(0, containerRect.width - btnWidth);
+                    const maxTop = Math.max(0, containerRect.height - btnWidth);
+                    const newLeft = Math.floor(Math.random() * maxLeft);
+                    const newTop = Math.floor(Math.random() * maxTop);
+                    noBtn.style.left = newLeft + 'px';
+                    noBtn.style.top = newTop + 'px';
+                }
+            }
+
+            noBtn.addEventListener('mouseenter', function(e) {
+                moveAway(e.clientX, e.clientY);
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                moveAway(e.clientX, e.clientY);
+            });
+
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                growButton();
+                moveAway(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('load', init);
+            window.addEventListener('resize', init);
+        })();
+
+        // Auto-play music on page load
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('bgMusic');
+            // Unmute and play
+            audio.muted = false;
+            audio.play().catch(function(error) {
+                console.log('Auto-play blocked, will play on user interaction');
+                // Fallback: play on first user interaction
+                const playOnInteraction = function() {
+                    audio.play();
+                    document.removeEventListener('click', playOnInteraction);
+                    document.removeEventListener('touchstart', playOnInteraction);
+                };
+                document.addEventListener('click', playOnInteraction);
+                document.addEventListener('touchstart', playOnInteraction);
+            });
+        });
+
+        // Initialize on load
+        window.addEventListener('load', createBackgroundHearts);
+    </script>
+</body>
+</html>
